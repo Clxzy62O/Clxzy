@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clxzy — Roblox Developer</title>
-<meta name="description" content="Clxzy — Roblox developer. UI systems and visual effects, built in Lua and Roblox Studio.">
+<meta name="description" content="Clxzy — Roblox developer. UI systems, visual effects and 3D modeling, built in Lua and Roblox Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -12,8 +12,10 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="grain"></div>
-<div class="ambient"></div>
+<div class="ambient" id="ambient"></div>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
 <div class="brand" data-reveal="1">
   <div class="name">Clxzy</div>
@@ -37,12 +39,12 @@
     <main>
       <section class="hero">
         <p class="kicker" data-reveal="2">
-          Roblox developer working across UI systems and visual effects — Lua, Roblox Studio, and everything players feel but never quite notice.
+          Roblox developer working across UI systems, visual effects and 3D modeling — Lua, Roblox Studio, and everything players feel but never quite notice.
         </p>
 
-        <h1 class="headline" data-reveal="3">
+        <h1 class="headline" id="headline">
           I'm a Roblox developer,<br>
-          <span class="dim">building interfaces and effects.</span>
+          <span class="dim">building interfaces, effects and models.</span>
         </h1>
 
         <div class="cards">
@@ -65,9 +67,20 @@
             <div class="since">Since August 13, 2026</div>
             <div class="elapsed" data-since="2026-08-13">calculating…</div>
           </div>
+
+          <div class="card model hoverable" data-reveal="6">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"/>
+              <path d="M3.5 7.25L12 12L20.5 7.25"/>
+              <path d="M12 12V21.5"/>
+            </svg>
+            <div class="label">Modeling</div>
+            <div class="since">Just getting started</div>
+            <div class="elapsed">Currently learning</div>
+          </div>
         </div>
 
-        <div class="scroll-cue" data-reveal="6" aria-hidden="true">
+        <div class="scroll-cue" id="scroll-cue" data-reveal="7" aria-hidden="true">
           <span>SCROLL</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
         </div>
@@ -76,13 +89,14 @@
       <section class="now">
         <h2 data-inview>What I'm working on now</h2>
         <p data-inview>
-          Right now that means building out UI systems for Roblox games and picking up VFX from the ground up — particle work, beams, and the small lighting details that make an interface or a moment feel intentional.
+          Right now that means building out UI systems for Roblox games, picking up VFX from the ground up — particle work, beams, and the small lighting details that make an interface or a moment feel intentional — and learning 3D modeling alongside it.
         </p>
         <div class="tags" data-inview>
-          <span class="tag hoverable">Lua</span>
-          <span class="tag hoverable">Roblox Studio</span>
-          <span class="tag hoverable">UI Systems</span>
-          <span class="tag hoverable">VFX</span>
+          <span class="tag hoverable" style="--i:0">Lua</span>
+          <span class="tag hoverable" style="--i:1">Roblox Studio</span>
+          <span class="tag hoverable" style="--i:2">UI Systems</span>
+          <span class="tag hoverable" style="--i:3">VFX</span>
+          <span class="tag hoverable" style="--i:4">Modeling</span>
         </div>
       </section>
     </main>
@@ -142,39 +156,6 @@
         <p class="discord-note">Live status &amp; activity, pulled straight from Discord. Doesn't include anything Discord itself keeps private (like a bio) — just what's actually broadcast: avatar, name, presence, and what I'm up to.</p>
       </div>
     </section>
-  </div>
-
-  <div class="player-dock" id="player-dock" hidden>
-    <canvas class="player-viz" id="player-viz" aria-hidden="true"></canvas>
-    <div class="player-inner">
-      <div class="player-art-wrap">
-        <img class="player-art" id="player-art" src="" alt="">
-        <div class="player-yt-target" id="player-yt-target"></div>
-        <div class="player-art-glow" aria-hidden="true"></div>
-      </div>
-
-      <div class="player-meta">
-        <div class="player-title" id="player-title">—</div>
-        <div class="player-artist" id="player-artist">—</div>
-        <div class="player-seek" id="player-seek" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-          <div class="player-seek-fill" id="player-seek-fill"></div>
-          <div class="player-seek-handle" id="player-seek-handle"></div>
-        </div>
-        <div class="player-times">
-          <span id="player-time-current">0:00</span>
-          <span id="player-time-total">0:00</span>
-        </div>
-      </div>
-
-      <button class="player-play-btn hoverable" id="player-play-btn" type="button" aria-label="Play">
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7Z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-      </button>
-
-      <button class="player-close-btn hoverable" id="player-close-btn" type="button" aria-label="Close player">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-    </div>
   </div>
 
   <footer>
