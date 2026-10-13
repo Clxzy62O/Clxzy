@@ -15,6 +15,8 @@ const PHOTOS = [
   { src: 'Photos/10.png', title: 'Items Shop UI', hue: 205, ar: '4/5' },
   { src: 'Photos/11.png', title: 'Health UI', hue: 205, ar: '4/5' },
   { src: 'Photos/12.png', title: 'ScoreBoard UI', hue: 205, ar: '4/5' },
+    { src: 'Photos/Dagger.png', title: 'Dagger Model', hue: 205, ar: '4/5' },
+     { src: 'Photos/UnnamedSword.png', title: 'Sword Model', hue: 205, ar: '4/5' },
 ];
 
 const CLIPS = [
