@@ -8,7 +8,7 @@
 // =========================================================
 
 const DISCORD_USER_ID = "1158839945071431760";
-const LANYARD_API = `https://api.lanyard.rest/v1/users/${1158839945071431760}`;
+const LANYARD_API = `lnyd_ba67f0deea9bbc6b95485f5f42946176`;
 
 const WORK_ITEMS = [
   // UI DESIGN
