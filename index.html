@@ -1,182 +1,486 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clxzy — Roblox Developer</title>
-<meta name="description" content="Clxzy — Roblox developer. UI systems, visual effects and 3D modeling, built in Lua and Roblox Studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Clxzy — Roblox UI design, VFX, 3D modeling, and animation.">
+
+  <title>Clxzy — Creative Portfolio</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
 
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-<div class="grain"></div>
-<div class="ambient" id="ambient"></div>
-<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a href="#" class="brand" data-tab="home" aria-label="Clxzy home">
+      <span class="brand-mark">C</span>
+      <span>clxzy<span class="brand-dot">.</span></span>
+    </a>
 
-<div class="brand" data-reveal="1">
-  <div class="name">Clxzy</div>
-  <div class="role">Roblox Developer</div>
-</div>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-tab="home">Home</button>
+      <button class="nav-link" data-tab="work">Work</button>
+      <button class="nav-link" data-tab="contact">Contact</button>
+      <button class="nav-link soon-link" data-tab="soon">
+        Soon <span class="soon-dot"></span>
+      </button>
+      <span class="nav-indicator" id="main-indicator"></span>
+    </nav>
 
-<header data-reveal="1">
-  <nav class="capsule" id="main-nav" role="tablist" aria-label="Primary">
-    <div class="tab-indicator"></div>
-    <button class="tab hoverable" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home</button>
-    <button class="tab hoverable" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="false" tabindex="-1" data-tab="work">Work</button>
-    <button class="tab hoverable" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">Contact</button>
-    <button class="tab hoverable" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1" data-tab="music">SOON</button>
-  </nav>
-</header>
+    <a class="availability" href="#contact" data-tab="contact">
+      <span class="availability-dot"></span>
+      <span>Available for projects</span>
+    </a>
+  </header>
 
-<div id="smooth-wrapper">
-<div id="smooth-content">
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="panel-home" data-panel="home">
+      <div class="hero section-container">
+        <div class="hero-content">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-line"></span>
+            ROBLOX DEVELOPER & CREATIVE
+          </div>
 
-  <div class="panel" data-panel="home" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
-    <main>
-      <section class="hero">
-        <p class="kicker" data-reveal="2">
-          Roblox developer working across UI systems, visual effects and 3D modeling — Lua, Roblox Studio, and everything players feel but never quite notice.
-        </p>
+          <h1 class="hero-title reveal">
+            Turning ideas into
+            <span class="gradient-text">something real.</span>
+          </h1>
 
-        <h1 class="headline" id="headline">
-          I'm a Roblox developer,<br>
-          <span class="dim">building interfaces, effects and models.</span>
+          <p class="hero-description reveal">
+            I create interfaces, visual effects, 3D models, and animations
+            for Roblox experiences. Always learning, experimenting, and
+            finding new ways to improve my work.
+          </p>
+
+          <div class="hero-actions reveal">
+            <button class="button button-primary" data-tab="work">
+              Explore my work
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+
+            <button class="button button-secondary" data-tab="contact">
+              Get in touch
+            </button>
+          </div>
+
+          <div class="hero-footnote reveal">
+            <span class="tiny-pulse"></span>
+            Building, learning, and improving every day.
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+
+          <div class="visual-card">
+            <div class="visual-card-top">
+              <span class="window-dots">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="visual-card-label">CREATIVE PROCESS</span>
+            </div>
+
+            <div class="visual-center">
+              <div class="visual-symbol">
+                <span>C</span>
+              </div>
+              <span class="visual-caption">Ideas become experiences.</span>
+            </div>
+
+            <div class="visual-card-bottom">
+              <span>DESIGN</span>
+              <span class="visual-separator"></span>
+              <span>CREATE</span>
+              <span class="visual-separator"></span>
+              <span>REFINE</span>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-top">
+            <span class="chip-icon purple">✳</span>
+            <span>UI Design</span>
+          </div>
+
+          <div class="floating-chip chip-bottom">
+            <span class="chip-icon green">◇</span>
+            <span>3D & Animation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              WHAT I DO
+            </div>
+            <h2>Skills I'm building.</h2>
+          </div>
+
+          <p class="heading-note">
+            Different disciplines, one creative mindset.
+          </p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card ui hoverable reveal">
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <path d="M3 9h18M8 9v11"/>
+                  <path d="M5.5 6.5h.01M8 6.5h.01"/>
+                </svg>
+              </div>
+              <span class="skill-number">01</span>
+            </div>
+            <h3>UI Design</h3>
+            <p>Clean interfaces, menus, icons, and visual systems for Roblox.</p>
+            <div class="skill-meta">
+              <span>Since August 2024</span>
+              <span class="skill-status">Experienced</span>
+            </div>
+          </article>
+
+          <article class="skill-card vfx hoverable reveal">
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m13 2-3 8H4l7 12 3-9h6L13 2Z"/>
+                </svg>
+              </div>
+              <span class="skill-number">02</span>
+            </div>
+            <h3>VFX</h3>
+            <p>Energy effects, auras, slashes, and other visual effects.</p>
+            <div class="skill-meta">
+              <span>Since August 2026</span>
+              <span class="skill-status learning">Developing</span>
+            </div>
+          </article>
+
+          <article class="skill-card modeling hoverable reveal">
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                  <path d="m3 8 9 5 9-5M3 8v10l9 5 9-5V8M12 13v10"/>
+                </svg>
+              </div>
+              <span class="skill-number">03</span>
+            </div>
+            <h3>Modeling</h3>
+            <p>Creating weapons, props, and 3D assets for game worlds.</p>
+            <div class="skill-meta">
+              <span>Since September 2026</span>
+              <span class="skill-status learning">Currently learning</span>
+            </div>
+          </article>
+
+          <article class="skill-card animation hoverable reveal">
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m10 8 6 4-6 4V8Z"/>
+                </svg>
+              </div>
+              <span class="skill-number">04</span>
+            </div>
+            <h3>Animation</h3>
+            <p>Character movement, idle poses, and animated actions.</p>
+            <div class="skill-meta">
+              <span>Since October 2026</span>
+              <span class="skill-status learning">Just started</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-container discord-section">
+        <div class="discord-card reveal">
+          <div class="discord-left">
+            <div class="discord-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 6.5a15 15 0 0 1 10 0l2 11a14 14 0 0 1-4 2l-1-2-2 .3-2-.3-1 2a14 14 0 0 1-4-2l2-11Z"/>
+                <path d="M8.5 13h.01M15.5 13h.01"/>
+              </svg>
+            </div>
+
+            <div>
+              <div class="discord-label">LET'S CONNECT</div>
+              <h3>Find me on Discord.</h3>
+              <p>Have a project idea or want to talk development?</p>
+            </div>
+          </div>
+
+          <a
+            class="button button-primary"
+            href="https://discord.com/users/1158839945071431760"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Discord
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="page" id="panel-work" data-panel="work">
+      <div class="section-container work-page">
+        <div class="work-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              MY PORTFOLIO
+            </div>
+            <h1 class="page-title">
+              Selected <span class="gradient-text">work.</span>
+            </h1>
+            <p class="page-description">
+              A collection of things I've designed, modeled, and created.
+            </p>
+          </div>
+
+          <div class="work-count">
+            <span id="work-count">00</span>
+            <span>PROJECTS</span>
+          </div>
+        </div>
+
+        <div class="work-toolbar reveal">
+          <nav class="category-nav" id="sub-nav" aria-label="Work categories">
+            <button class="category-tab active" data-subtab="ui" aria-pressed="true">
+              <span class="category-tab-dot ui-dot"></span>
+              UI Design
+            </button>
+            <button class="category-tab" data-subtab="vfx" aria-pressed="false">
+              <span class="category-tab-dot vfx-dot"></span>
+              VFX
+            </button>
+            <button class="category-tab" data-subtab="modeling" aria-pressed="false">
+              <span class="category-tab-dot modeling-dot"></span>
+              Modeling
+            </button>
+            <button class="category-tab" data-subtab="animation" aria-pressed="false">
+              <span class="category-tab-dot animation-dot"></span>
+              Animation
+            </button>
+            <span class="category-indicator" id="category-indicator"></span>
+          </nav>
+
+          <span class="gallery-hint">
+            <span class="hint-dot"></span>
+            Select a project to preview
+          </span>
+        </div>
+
+        <div class="gallery" id="work-gallery">
+          <div class="work-grid" id="photos-grid"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon">✳</span>
+            <h3>More work coming soon.</h3>
+            <p>I'm still creating things for this category.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="panel-contact" data-panel="contact">
+      <div class="section-container contact-page">
+        <div class="contact-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            CONTACT
+          </div>
+
+          <h1 class="contact-title">
+            Have something<br>
+            <span class="gradient-text">in mind?</span>
+          </h1>
+
+          <p class="contact-description">
+            Whether you're looking for UI, VFX, modeling, or animation,
+            feel free to reach out and tell me about your idea.
+          </p>
+
+          <a
+            class="button button-primary contact-button"
+            href="https://discord.com/users/1158839945071431760"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact me on Discord
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </a>
+
+          <div class="contact-note">
+            <span class="availability-dot"></span>
+            Open to discussing new projects
+          </div>
+        </div>
+
+        <!-- LIVE DISCORD PROFILE -->
+        <div class="discord-profile reveal" id="discord-profile">
+          <div class="discord-profile-top">
+            <div class="discord-avatar-wrap">
+              <img
+                class="discord-avatar"
+                id="discord-avatar"
+                src="https://cdn.discordapp.com/embed/avatars/0.png"
+                alt="Discord profile avatar"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              >
+              <span
+                class="discord-status-indicator offline"
+                id="discord-status-indicator"
+                aria-label="Discord status"
+              ></span>
+            </div>
+
+            <div class="discord-profile-heading">
+              <div class="discord-profile-eyebrow">DISCORD PROFILE</div>
+              <h2 id="discord-username">Loading profile...</h2>
+              <span class="discord-handle" id="discord-handle">@loading</span>
+            </div>
+          </div>
+
+          <div class="discord-profile-divider"></div>
+
+          <div class="discord-presence-row">
+            <div class="discord-presence-symbol" aria-hidden="true">●</div>
+            <div class="discord-presence-copy">
+              <div class="discord-presence-label">Current status</div>
+              <div class="discord-status-text" id="discord-status">Connecting...</div>
+            </div>
+          </div>
+
+          <div class="discord-profile-divider"></div>
+
+          <div class="discord-presence-row">
+            <div class="discord-presence-symbol" aria-hidden="true">♫</div>
+            <div class="discord-presence-copy">
+              <div class="discord-presence-label">Activity</div>
+              <div class="discord-activity-text" id="discord-activity-text">
+                Loading Discord activity...
+              </div>
+              <div class="discord-activity-detail" id="discord-activity-detail">
+                Checking live presence.
+              </div>
+            </div>
+          </div>
+
+          <div class="discord-profile-actions">
+            <a
+              class="button button-primary"
+              href="https://discord.com/users/1158839945071431760"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Discord Profile
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="discord-profile-footer">
+            Discord User ID: 1158839945071431760
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOON -->
+    <section class="page" id="panel-soon" data-panel="soon">
+      <div class="section-container soon-page reveal">
+        <div class="soon-symbol">
+          <span>✳</span>
+        </div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          SOMETHING IS BREWING
+        </div>
+
+        <h1 class="page-title">
+          More is <span class="gradient-text">coming.</span>
         </h1>
 
-        <div class="cards">
-          <div class="card ui hoverable" data-reveal="4">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <rect x="3" y="4" width="18" height="14" rx="2"/>
-              <path d="M3 8.5H21" stroke-width="1.6"/>
-              <circle cx="6" cy="6.25" r="0.6" fill="currentColor" stroke="none"/>
-            </svg>
-            <div class="label">UI Design</div>
-            <div class="since">Since August 9, 2024</div>
-            <div class="elapsed" data-since="2024-08-09">calculating…</div>
-          </div>
-
-          <div class="card vfx hoverable" data-reveal="5">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z"/>
-            </svg>
-            <div class="label">Visual Effects</div>
-            <div class="since">Since August 13, 2026</div>
-            <div class="elapsed" data-since="2026-08-13">calculating…</div>
-          </div>
-
-          <div class="card model hoverable" data-reveal="6">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"/>
-              <path d="M3.5 7.25L12 12L20.5 7.25"/>
-              <path d="M12 12V21.5"/>
-            </svg>
-            <div class="label">Modeling</div>
-            <div class="since">Since Oct 2nd 2026</div>
-            <div class="elapsed" data-since="2026-10-2">calculating…</div>
-          </div>
-        </div>
-
-        <div class="scroll-cue" id="scroll-cue" data-reveal="7" aria-hidden="true">
-          <span>SCROLL</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
-        </div>
-      </section>
-
-      <section class="now">
-        <h2 data-inview>What I'm working on now</h2>
-        <p data-inview>
-          Right now that means building out UI systems for Roblox games, picking up VFX from the ground up — particle work, beams, and the small lighting details that make an interface or a moment feel intentional — and learning 3D modeling alongside it.
+        <p class="page-description">
+          New projects, new experiments, and more things to share.
+          Check back soon.
         </p>
-        <div class="tags" data-inview>
-          <span class="tag hoverable" style="--i:0">Lua</span>
-          <span class="tag hoverable" style="--i:1">Roblox Studio</span>
-          <span class="tag hoverable" style="--i:2">UI Systems</span>
-          <span class="tag hoverable" style="--i:3">VFX</span>
-          <span class="tag hoverable" style="--i:4">Modeling</span>
-        </div>
-      </section>
-    </main>
-  </div>
 
-  <div class="panel" data-panel="work" id="panel-work" role="tabpanel" aria-labelledby="tab-work" hidden style="display:none;">
-    <section class="work">
-      <div class="work-head">
-        <h1>Work</h1>
-        <p class="work-lede">Stills from UI work and clips of effects in motion — split into two.</p>
-
-        <nav class="capsule sub-capsule" id="sub-nav" role="tablist" aria-label="Work sections">
-          <div class="tab-indicator"></div>
-          <button class="tab hoverable" role="tab" id="tab-photos" aria-controls="subpanel-photos" aria-selected="true" data-subtab="photos">Photos</button>
-          <button class="tab hoverable" role="tab" id="tab-clips" aria-controls="subpanel-clips" aria-selected="false" tabindex="-1" data-subtab="clips">Clips</button>
-        </nav>
-      </div>
-
-      <div class="subpanel" data-subpanel="photos" id="subpanel-photos" role="tabpanel" aria-labelledby="tab-photos">
-        <div class="grid photos-grid" id="photos-grid"></div>
-      </div>
-
-      <div class="subpanel" data-subpanel="clips" id="subpanel-clips" role="tabpanel" aria-labelledby="tab-clips" hidden style="display:none;">
-        <div class="grid clips-grid" id="clips-grid"></div>
+        <button class="button button-secondary" data-tab="work">
+          Explore current work
+        </button>
       </div>
     </section>
-  </div>
+  </main>
 
-  <div class="panel" data-panel="contact" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" hidden style="display:none;">
-    <section class="contact">
-      <div class="contact-head">
-        <h1>Contact</h1>
-        <p class="contact-lede">The fastest way to reach me is Discord — here's my live profile.</p>
-      </div>
-
-      <div class="discord-card" id="discord-card">
-        <div class="discord-card-top">
-          <div class="discord-avatar-wrap">
-            <img id="discord-avatar" class="discord-avatar" src="" alt="Discord avatar">
-            <span class="discord-status-dot" id="discord-status-dot" aria-hidden="true"></span>
-          </div>
-          <div class="discord-id-block">
-            <div class="discord-name" id="discord-name">sheluvclxzy</div>
-            <div class="discord-handle" id="discord-handle">@sheluvclxzy</div>
-            <div class="discord-status-text" id="discord-status-text">Loading status…</div>
-          </div>
-        </div>
-
-        <div class="discord-custom-status" id="discord-custom-status" style="display:none;"></div>
-        <div class="discord-activity" id="discord-activity" style="display:none;"></div>
-
-        <div class="discord-actions">
-          <a class="discord-btn hoverable" href="https://discord.com/users/1158839945071431760" target="_blank" rel="noopener">View on Discord</a>
-          <button class="discord-btn hoverable" id="copy-discord-id" type="button">Copy user ID</button>
-        </div>
-
-        <p class="discord-note">Live status &amp; activity, pulled straight from Discord. Doesn't include anything Discord itself keeps private (like a bio) — just what's actually broadcast: avatar, name, presence, and what I'm up to.</p>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    © 2026 Clxzy. All rights reserved.
+  <footer class="footer section-container">
+    <a href="#" class="footer-brand" data-tab="home">clxzy<span>.</span></a>
+    <span class="footer-copy">Designed and built by Clxzy.</span>
+    <button class="back-top" id="back-top">Back to top ↑</button>
   </footer>
 
-</div>
-</div>
-<div id="scroll-spacer"></div>
+  <!-- PROJECT PREVIEW LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <div class="lightbox-content" id="lightbox-content" role="dialog" aria-modal="true">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
-    <div id="lightbox-media"></div>
-    <p class="lightbox-caption" id="lightbox-caption"></p>
+    <div
+      class="lightbox-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project preview"
+    >
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-category" id="lightbox-category">UI DESIGN</span>
+          <h2 id="lightbox-title">Project preview</h2>
+        </div>
+
+        <button
+          class="lightbox-close"
+          id="lightbox-close"
+          aria-label="Close preview"
+        >✕</button>
+      </div>
+
+      <div class="lightbox-media" id="lightbox-media"></div>
+
+      <div class="lightbox-footer">
+        <span id="lightbox-counter">PROJECT PREVIEW</span>
+        <span>ESC TO CLOSE</span>
+      </div>
+    </div>
   </div>
-</div>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
