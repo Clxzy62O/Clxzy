@@ -40,16 +40,6 @@ const WORK_ITEMS = [
   { src: "Videos/DragonFly.mp4", title: "Dragon — Flight", category: "animation", type: "video", hue: 155, ratio: "4 / 3" }
 ];
 
-// GFX
-{
-    src: "Photos/clxzygfx",
-    title: "My Personal GFX.",
-    category: "gfx",
-    type: "image",
-    hue: 275,
-    ratio: "16 / 9"
-},
-
 const CATEGORIES = {
   ui: { label: "UI Design", className: "ui" },
   vfx: { label: "VFX", className: "vfx" },
