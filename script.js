@@ -1,771 +1,564 @@
-
 "use strict";
 
-// =========================================================
-// CLXZY PORTFOLIO
-// Edit your work items in the WORK_ITEMS array.
-// Paths are relative to this HTML file.
-// =========================================================
+/* =========================================================
+   CLXZY PORTFOLIO — SETTINGS
+   This is the only part you normally need to edit.
+   (Your skills and their start dates live in index.html,
+   in the rows marked data-since="YYYY-MM".)
+   ========================================================= */
 
-const DISCORD_USER_ID = "1158839945071431760";
-const LANYARD_API = `https://api.lanyard.rest/v1/users/1158839945071431760`;
+const SETTINGS = {
+  // Also used in the Discord links in index.html.
+  discordId: "1158839945071431760",
 
-const WORK_ITEMS = [
-  // UI DESIGN
-  { src: "Photos/1.png", title: "Main HUD", category: "ui", type: "image", hue: 205, ratio: "4 / 5" },
-  { src: "Photos/3.png", title: "Inventory UI", category: "ui", type: "image", hue: 205, ratio: "4 / 5" },
-  { src: "Photos/4.png", title: "UI Concept 04", category: "ui", type: "image", hue: 265, ratio: "4 / 5" },
-  { src: "Photos/5.png", title: "UI Concept 05", category: "ui", type: "image", hue: 265, ratio: "4 / 5" },
-  { src: "Photos/6.png", title: "UI Concept 06", category: "ui", type: "image", hue: 225, ratio: "4 / 5" },
-  { src: "Photos/7.png", title: "UI Concept 07", category: "ui", type: "image", hue: 225, ratio: "4 / 5" },
-  { src: "Photos/8.png", title: "UI Concept 08", category: "ui", type: "image", hue: 205, ratio: "4 / 5" },
-  { src: "Photos/9.png", title: "UI Concept 09", category: "ui", type: "image", hue: 265, ratio: "4 / 5" },
-  { src: "Photos/10.png", title: "UI Concept 10", category: "ui", type: "image", hue: 245, ratio: "4 / 5" },
-  { src: "Photos/11.png", title: "UI Concept 11", category: "ui", type: "image", hue: 225, ratio: "4 / 5" },
-  { src: "Photos/12.png", title: "UI Concept 12", category: "ui", type: "image", hue: 245, ratio: "4 / 5" },
-
-  // VFX
-  { src: "Videos/1.mp4", title: "Rapid Slashes", category: "vfx", type: "video", hue: 350, ratio: "16 / 9" },
-  { src: "Videos/2.mp4", title: "Soft Red Aura", category: "vfx", type: "video", hue: 350, ratio: "16 / 9" },
-
-  // MODELING
-  { src: "Photos/Dagger.png", title: "Dagger", category: "modeling", type: "image", hue: 32, ratio: "4 / 3" },
-  { src: "Photos/UnnamedSword.png", title: "Unnamed Sword", category: "modeling", type: "image", hue: 32, ratio: "4 / 3" },
-  { src: "Photos/AxeVariants.png", title: "Axe Variants", category: "modeling", type: "image", hue: 32, ratio: "4 / 3" },
-
-  // ANIMATION
-  { src: "Videos/ApeIdle.mp4", title: "Frozen Ape — Idle", category: "animation", type: "video", hue: 155, ratio: "4 / 3" },
-  { src: "Videos/ApeRun.mp4", title: "Frozen Ape — Run", category: "animation", type: "video", hue: 155, ratio: "4 / 3" },
-  { src: "Videos/DragonIdle.mp4", title: "Dragon — Idle", category: "animation", type: "video", hue: 155, ratio: "4 / 3" },
-  { src: "Videos/DragonFly.mp4", title: "Dragon — Flight", category: "animation", type: "video", hue: 155, ratio: "4 / 3" }
-];
-
-const CATEGORIES = {
-  ui: { label: "UI Design", className: "ui" },
-  vfx: { label: "VFX", className: "vfx" },
-  modeling: { label: "Modeling", className: "modeling" },
-  animation: { label: "Animation", className: "animation" }
+  // false = hide the pictures and show only your experience.
+  showWork: true
 };
 
-// =========================================================
-// DOM ELEMENTS
-// =========================================================
+// UI pictures, in the order they appear (left to right, top to bottom).
+// Paths are relative to index.html and must match the file name exactly,
+// including capital letters. w and h are the picture's size in pixels.
+const UI_WORK = [
+  { src: "Photos/1.png",  title: "Main HUD",               w: 676, h: 391 },
+  { src: "Photos/8.png",  title: "Main menu buttons",      w: 705, h: 592 },
+  { src: "Photos/3.png",  title: "Inventory",              w: 685, h: 408 },
+  { src: "Photos/5.png",  title: "Violet codes menu",      w: 778, h: 469 },
+  { src: "Photos/10.png", title: "Corruption shop",        w: 638, h: 565 },
+  { src: "Photos/11.png", title: "Azure health bar",       w: 802, h: 369 },
+  { src: "Photos/6.png",  title: "Classic codes menu",     w: 765, h: 490 },
+  { src: "Photos/4.png",  title: "Crimson frame",          w: 443, h: 426 },
+  { src: "Photos/9.png",  title: "Crimson health bar",     w: 783, h: 321 },
+  { src: "Photos/12.png", title: "Match scoreboard",       w: 615, h: 237 },
+  { src: "Photos/7.png",  title: "Play button and hotbar", w: 682, h: 107 }
+];
 
-const mainNav = document.getElementById("main-nav");
-const mainIndicator = document.getElementById("main-indicator");
-const panels = [...document.querySelectorAll("[data-panel]")];
-const navButtons = [...document.querySelectorAll("[data-tab]")];
+// Model pictures.
+const MODELS = [
+  { src: "Photos/AxeVariants.png",  title: "Axe variants",  w: 533, h: 569 },
+  { src: "Photos/Dagger.png",       title: "Dagger",        w: 749, h: 172 },
+  { src: "Photos/UnnamedSword.png", title: "Unnamed sword", w: 280, h: 600 }
+];
 
-const subNav = document.getElementById("sub-nav");
-const categoryButtons = [...document.querySelectorAll("[data-subtab]")];
-const categoryIndicator = document.getElementById("category-indicator");
+/* =========================================================
+   Everything below runs the page.
+   ========================================================= */
 
-const workGrid = document.getElementById("photos-grid");
-const workCount = document.getElementById("work-count");
-const emptyState = document.getElementById("empty-state");
+{
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  const SHORT_MONTHS = MONTHS.map(month => month.slice(0, 3));
 
-const lightbox = document.getElementById("lightbox");
-const lightboxTitle = document.getElementById("lightbox-title");
-const lightboxCategory = document.getElementById("lightbox-category");
-const lightboxMedia = document.getElementById("lightbox-media");
-const lightboxCounter = document.getElementById("lightbox-counter");
-const lightboxClose = document.getElementById("lightbox-close");
+  /* ---------- Dates ---------- */
 
-const cursorGlow = document.getElementById("cursor-glow");
-const backTop = document.getElementById("back-top");
-
-// =========================================================
-// STATE
-// =========================================================
-
-let activePanel = "home";
-let activeCategory = "ui";
-let lastFocusedElement = null;
-let revealObserver = null;
-
-// =========================================================
-// HELPERS
-// =========================================================
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-
-    return entities[character];
-  });
-}
-
-function getCategoryLabel(category) {
-  return CATEGORIES[category]?.label || "Project";
-}
-
-function getCategoryClass(category) {
-  return CATEGORIES[category]?.className || "";
-}
-
-function getWorkItems(category) {
-  return WORK_ITEMS.filter(item => item.category === category);
-}
-
-function formatCount(number) {
-  return String(number).padStart(2, "0");
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-// =========================================================
-// MAIN NAVIGATION
-// =========================================================
-
-function moveMainIndicator() {
-  if (!mainNav || !mainIndicator) return;
-
-  const activeButton = mainNav.querySelector(
-    `.nav-link[data-tab="${activePanel}"]`
-  );
-
-  if (!activeButton) {
-    mainIndicator.style.width = "0px";
-    return;
+  // "2024-08" -> local date for 1 August 2024
+  function parseMonth(value) {
+    const match = /^(\d{4})-(\d{1,2})$/.exec(String(value || "").trim());
+    if (!match) return null;
+    const month = Number(match[2]);
+    if (month < 1 || month > 12) return null;
+    return new Date(Number(match[1]), month - 1, 1);
   }
 
-  const navRect = mainNav.getBoundingClientRect();
-  const buttonRect = activeButton.getBoundingClientRect();
-
-  mainIndicator.style.width = `${buttonRect.width * 0.45}px`;
-  mainIndicator.style.transform =
-    `translateX(${buttonRect.left - navRect.left + buttonRect.width * 0.275}px)`;
-}
-
-function switchPanel(panelName) {
-  const target = document.querySelector(`[data-panel="${panelName}"]`);
-  if (!target) return;
-
-  activePanel = panelName;
-
-  panels.forEach(panel => {
-    const isActive = panel.dataset.panel === panelName;
-    panel.classList.toggle("active", isActive);
-    panel.setAttribute("aria-hidden", String(!isActive));
-  });
-
-  document.querySelectorAll(".nav-link[data-tab]").forEach(button => {
-    const isActive = button.dataset.tab === panelName;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-current", isActive ? "page" : "false");
-  });
-
-  moveMainIndicator();
-
-  if (panelName === "work") {
-    renderCategory(activeCategory, false);
+  function wholeMonths(from, to) {
+    let months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) months -= 1;
+    return Math.max(0, months);
   }
 
-  window.scrollTo({
-    top: 0,
-    behavior: prefersReducedMotion() ? "auto" : "smooth"
-  });
-
-  observeReveals(target);
-}
-
-navButtons.forEach(button => {
-  button.addEventListener("click", event => {
-    const tab = event.currentTarget.dataset.tab;
-    if (!tab) return;
-
-    event.preventDefault();
-    switchPanel(tab);
-  });
-});
-
-window.addEventListener("resize", () => {
-  moveMainIndicator();
-  moveCategoryIndicator();
-});
-
-// =========================================================
-// CATEGORY NAVIGATION
-// =========================================================
-
-function moveCategoryIndicator() {
-  if (!subNav || !categoryIndicator) return;
-
-  const activeButton = subNav.querySelector(
-    `[data-subtab="${activeCategory}"]`
-  );
-
-  if (!activeButton) return;
-
-  const navRect = subNav.getBoundingClientRect();
-  const buttonRect = activeButton.getBoundingClientRect();
-
-  categoryIndicator.style.width = `${buttonRect.width}px`;
-  categoryIndicator.style.transform =
-    `translateX(${buttonRect.left - navRect.left}px)`;
-}
-
-function setActiveCategory(category) {
-  if (!CATEGORIES[category]) return;
-
-  activeCategory = category;
-
-  categoryButtons.forEach(button => {
-    const isActive = button.dataset.subtab === category;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-
-  moveCategoryIndicator();
-}
-
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    setActiveCategory(button.dataset.subtab);
-    renderCategory(button.dataset.subtab);
-  });
-});
-
-if (subNav) {
-  subNav.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    if (!categoryButtons.length) return;
-
-    event.preventDefault();
-
-    const currentIndex = categoryButtons.findIndex(
-      button => button.dataset.subtab === activeCategory
-    );
-
-    const direction = event.key === "ArrowRight" ? 1 : -1;
-    const nextIndex =
-      (currentIndex + direction + categoryButtons.length) %
-      categoryButtons.length;
-
-    const nextButton = categoryButtons[nextIndex];
-    setActiveCategory(nextButton.dataset.subtab);
-    renderCategory(nextButton.dataset.subtab);
-    nextButton.focus();
-  });
-}
-
-// =========================================================
-// GALLERY TILES
-// =========================================================
-
-const OPEN_ICON = `
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9"></path>
-  </svg>
-`;
-
-const PLAY_ICON = `
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="m8 5 12 7-12 7V5Z"></path>
-  </svg>
-`;
-
-function showMediaError(container, message = "Preview unavailable — check the file path") {
-  if (!container) return;
-
-  container.classList.add("media-error");
-
-  let messageElement = container.querySelector(".media-error-message");
-
-  if (!messageElement) {
-    messageElement = document.createElement("span");
-    messageElement.className = "media-error-message";
-    container.appendChild(messageElement);
+  function plural(count, word) {
+    return `${count} ${word}${count === 1 ? "" : "s"}`;
   }
 
-  messageElement.textContent = message;
-}
+  function describeDuration(months) {
+    if (months < 1) return "Under a month";
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    if (!years) return plural(rest, "month");
+    if (!rest) return plural(years, "year");
+    return `${plural(years, "year")}, ${plural(rest, "month")}`;
+  }
 
-function buildWorkTile(item, index) {
-  const tile = document.createElement("article");
+  /* ---------- Experience timeline ---------- */
 
-  tile.className = "work-tile";
-  tile.tabIndex = 0;
-  tile.setAttribute("role", "button");
-  tile.setAttribute("aria-label", `Preview ${item.title}`);
-  tile.style.transitionDelay = `${Math.min(index * 45, 270)}ms`;
+  const timeline = $("#timeline");
+  const axisTrack = $("#axis-track");
+  let axisStart = null;
+  let axisEnd = null;
+  let yearTicks = [];
 
-  const media = document.createElement("div");
-  media.className = "tile-media";
-  media.style.setProperty("--tile-hue", String(Number(item.hue) || 260));
-  media.style.setProperty("--tile-ratio", item.ratio || "4 / 3");
+  function percentOf(date) {
+    const span = axisEnd - axisStart;
+    if (span <= 0) return 0;
+    return Math.min(100, Math.max(0, ((date - axisStart) / span) * 100));
+  }
 
-  if (item.type === "video") {
-    const video = document.createElement("video");
+  function buildTimeline() {
+    if (!timeline) return;
 
-    video.src = item.src;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.tabIndex = -1;
-    video.setAttribute("aria-hidden", "true");
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
+    const now = new Date();
+    const skills = $$(".skill")
+      .map(row => ({ row, start: parseMonth(row.dataset.since) }))
+      .filter(skill => skill.start && skill.start <= now);
 
-    // Use autoplay to show an actual moving preview.
-    // If autoplay is blocked, the poster frame still appears.
-    video.addEventListener("loadeddata", () => {
-      video.play().catch(() => {
-        // The user can still open the full video preview.
+    if (!skills.length) return;
+
+    axisStart = new Date(Math.min(...skills.map(skill => skill.start)));
+    axisEnd = now;
+
+    yearTicks = [];
+    for (let year = axisStart.getFullYear() + 1; year <= now.getFullYear(); year += 1) {
+      const date = new Date(year, 0, 1);
+      if (date > axisStart && date < now) yearTicks.push({ year, pct: percentOf(date) });
+    }
+
+    skills.forEach((skill, index) => {
+      const { row, start } = skill;
+      const duration = row.querySelector(".duration");
+      const since = row.querySelector(".since");
+      const track = row.querySelector(".track");
+      const bar = row.querySelector(".bar");
+
+      if (duration) duration.textContent = describeDuration(wholeMonths(start, now));
+      if (since) since.textContent = `Since ${MONTHS[start.getMonth()]} ${start.getFullYear()}`;
+
+      if (bar) {
+        bar.style.setProperty("--from", `${percentOf(start)}%`);
+        bar.style.setProperty("--i", String(index));
+      }
+
+      if (track) {
+        track.querySelectorAll(".tick").forEach(tick => tick.remove());
+        yearTicks.forEach(tick => {
+          const line = document.createElement("i");
+          line.className = "tick";
+          line.style.left = `${tick.pct}%`;
+          track.prepend(line);
+        });
+      }
+    });
+
+    drawAxisLabels();
+    timeline.classList.add("built");
+  }
+
+  // Year labels above the bars. A label is skipped when it would crowd its neighbour.
+  function drawAxisLabels() {
+    if (!axisTrack || !axisStart) return;
+
+    const width = axisTrack.clientWidth;
+    const endRoom = 64;   // space kept free for "Today"
+    const gap = 48;       // smallest distance between two labels
+    const labels = [];
+    let lastPx = -Infinity;
+
+    const firstTickPx = yearTicks.length ? (yearTicks[0].pct / 100) * width : width;
+    if (firstTickPx > 110) {
+      labels.push({
+        text: `${SHORT_MONTHS[axisStart.getMonth()]} ${axisStart.getFullYear()}`,
+        pct: 0,
+        kind: "start"
       });
+      lastPx = 56;
+    }
+
+    yearTicks.forEach(tick => {
+      const px = (tick.pct / 100) * width;
+      if (px > 24 && width - px > endRoom && px - lastPx >= gap) {
+        labels.push({ text: String(tick.year), pct: tick.pct });
+        lastPx = px;
+      }
     });
 
-    video.addEventListener("error", () => {
-      video.style.display = "none";
-      showMediaError(media);
-    });
+    labels.push({ text: "Today", pct: 100, kind: "end" });
 
-    media.appendChild(video);
+    axisTrack.replaceChildren(...labels.map(label => {
+      const span = document.createElement("span");
+      span.className = `axis-label${label.kind ? ` ${label.kind}` : ""}`;
+      span.style.left = `${label.pct}%`;
+      span.textContent = label.text;
+      return span;
+    }));
+  }
 
-    const playBadge = document.createElement("span");
-    playBadge.className = "tile-play";
-    playBadge.innerHTML = PLAY_ICON;
-    media.appendChild(playBadge);
-  } else {
+  function animateTimeline() {
+    if (!timeline?.classList.contains("built")) return;
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+    timeline.classList.add("ready");
+
+    const timelineObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        timeline.classList.add("in");
+        timelineObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+
+    timelineObserver.observe(timeline);
+  }
+
+  /* ---------- Work pictures ---------- */
+
+  const groups = {
+    ui: UI_WORK.map(item => ({ ...item })),
+    models: MODELS.map(item => ({ ...item }))
+  };
+
+  const uiGrid = $("#ui-grid");
+  const modelGrid = $("#model-grid");
+
+  function visibleItems(group) {
+    return (groups[group] || []).filter(item => !item.missing);
+  }
+
+  function buildTile(item, group) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "tile";
+    tile.setAttribute("aria-label", `View ${item.title} full size`);
+
+    const frame = document.createElement("span");
+    frame.className = "tile-frame";
+
     const image = document.createElement("img");
-
     image.src = item.src;
-    image.alt = item.title;
+    image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
-
-    image.addEventListener("error", () => {
-      image.style.display = "none";
-      showMediaError(media);
-    });
-
-    media.appendChild(image);
-  }
-
-  const overlay = document.createElement("div");
-  overlay.className = "tile-overlay";
-
-  const openIcon = document.createElement("span");
-  openIcon.className = "tile-open-icon";
-  openIcon.innerHTML = OPEN_ICON;
-  overlay.appendChild(openIcon);
-  media.appendChild(overlay);
-
-  const info = document.createElement("div");
-  info.className = "tile-info";
-
-  const title = document.createElement("h3");
-  title.className = "tile-title";
-  title.textContent = item.title;
-
-  const category = document.createElement("span");
-  category.className = `tile-category ${getCategoryClass(item.category)}`;
-  category.textContent = getCategoryLabel(item.category);
-
-  info.append(title, category);
-  tile.append(media, info);
-
-  tile.addEventListener("click", () => openLightbox(item));
-
-  tile.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openLightbox(item);
+    if (item.w && item.h) {
+      image.width = item.w;
+      image.height = item.h;
     }
-  });
 
-  return tile;
-}
-
-// =========================================================
-// RENDER CATEGORY
-// =========================================================
-
-function renderCategory(category, animate = true) {
-  if (!workGrid || !CATEGORIES[category]) return;
-
-  setActiveCategory(category);
-
-  const items = getWorkItems(category);
-
-  workGrid.classList.remove("in");
-  workGrid.replaceChildren();
-
-  if (workCount) {
-    workCount.textContent = formatCount(items.length);
-  }
-
-  if (emptyState) {
-    emptyState.hidden = items.length !== 0;
-  }
-
-  workGrid.hidden = items.length === 0;
-
-  items.forEach((item, index) => {
-    workGrid.appendChild(buildWorkTile(item, index));
-  });
-
-  if (animate) {
-    void workGrid.offsetHeight;
-
-    requestAnimationFrame(() => {
-      workGrid.classList.add("in");
-    });
-  } else {
-    workGrid.classList.add("in");
-  }
-
-  moveCategoryIndicator();
-}
-
-// =========================================================
-// LIGHTBOX
-// =========================================================
-
-function openLightbox(item) {
-  if (!lightbox || !lightboxMedia) return;
-
-  lastFocusedElement = document.activeElement;
-
-  if (lightboxTitle) lightboxTitle.textContent = item.title;
-
-  if (lightboxCategory) {
-    lightboxCategory.textContent =
-      getCategoryLabel(item.category).toUpperCase();
-  }
-
-  if (lightboxCounter) {
-    lightboxCounter.textContent =
-      `${getCategoryLabel(item.category).toUpperCase()} / PREVIEW`;
-  }
-
-  lightboxMedia.replaceChildren();
-
-  if (item.type === "video") {
-    const video = document.createElement("video");
-
-    video.controls = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.src = item.src;
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    video.setAttribute("aria-label", item.title);
-
-    video.addEventListener("error", () => {
-      showMediaError(
-        lightboxMedia,
-        "This video could not be played. Check the file path and video format."
-      );
+    // A picture that can't be found is taken out quietly, so visitors never see a broken tile.
+    image.addEventListener("error", () => {
+      item.missing = true;
+      tile.remove();
+      console.warn(`Portfolio picture not found, check the path and capital letters: ${item.src}`);
+      if (group === "ui") sizeTiles(true);
+      hideEmptyGroups();
     }, { once: true });
 
-    video.addEventListener("canplay", () => {
-      video.play().catch(() => {
-        // Autoplay may be blocked. The native controls remain available.
+    frame.append(image);
+
+    const caption = document.createElement("span");
+    caption.className = "tile-cap";
+    caption.textContent = item.title;
+
+    tile.append(frame, caption);
+    tile.addEventListener("click", () => openViewer(group, item, tile));
+    return tile;
+  }
+
+  // Masonry: the grid has 2px rows; each tile spans as many rows as its height needs.
+  // Tiles stay in list order, so reading, Tab and the viewer all go the same way.
+  let lastGridWidth = 0;
+
+  function sizeTiles(force = false) {
+    if (!uiGrid || uiGrid.hidden) return;
+
+    const width = uiGrid.clientWidth;
+    if (!width || (!force && width === lastGridWidth)) return;
+    lastGridWidth = width;
+
+    const columns = width >= 900 ? 3 : width >= 540 ? 2 : 1;
+    uiGrid.style.setProperty("--cols", String(columns));
+
+    const tiles = [...uiGrid.children];
+    tiles.forEach(tile => { tile.style.gridRowEnd = ""; });
+    const heights = tiles.map(tile => tile.getBoundingClientRect().height);
+    const gap = 26;
+    tiles.forEach((tile, index) => {
+      tile.style.gridRowEnd = `span ${Math.ceil((heights[index] + gap) / 2)}`;
+    });
+  }
+
+  function hideEmptyGroups() {
+    if (!visibleItems("models").length) {
+      $("#models-title")?.closest(".head")?.remove();
+      modelGrid?.remove();
+    }
+    if (!visibleItems("ui").length && !visibleItems("models").length) {
+      hideWork();
+    }
+  }
+
+  function hideWork() {
+    const section = $("#work");
+    if (section) section.hidden = true;
+    $$("[data-work-link]").forEach(link => { link.hidden = true; });
+  }
+
+  function buildWork() {
+    if (!SETTINGS.showWork || (!groups.ui.length && !groups.models.length)) {
+      hideWork();
+      return;
+    }
+
+    if (uiGrid) uiGrid.replaceChildren(...groups.ui.map(item => buildTile(item, "ui")));
+    if (modelGrid) modelGrid.replaceChildren(...groups.models.map(item => buildTile(item, "models")));
+
+    if (!groups.ui.length) {
+      $("#work-title")?.closest(".head")?.remove();
+      uiGrid?.remove();
+    }
+    hideEmptyGroups();
+
+    const section = $("#work");
+    if (section) section.hidden = false;
+    $$("[data-work-link]").forEach(link => { link.hidden = false; });
+
+    sizeTiles(true);
+
+    if (uiGrid && "ResizeObserver" in window) {
+      const gridObserver = new ResizeObserver(() => sizeTiles());
+      gridObserver.observe(uiGrid);
+    } else {
+      window.addEventListener("resize", () => sizeTiles());
+    }
+
+    // Captions change height slightly once the web font arrives.
+    document.fonts?.ready.then(() => sizeTiles(true));
+  }
+
+  /* ---------- Picture viewer ---------- */
+
+  const viewer = $("#viewer");
+  const viewerImage = $("#viewer-img");
+  const viewerTitle = $("#viewer-title");
+  const viewerCount = $("#viewer-count");
+  const viewerPrev = $("#viewer-prev");
+  const viewerNext = $("#viewer-next");
+  let viewerGroup = "ui";
+  let viewerIndex = 0;
+  let viewerOpener = null;
+
+  function showPicture(index) {
+    const items = visibleItems(viewerGroup);
+    if (!items.length) {
+      closeViewer();
+      return;
+    }
+
+    viewerIndex = (index + items.length) % items.length;
+    const item = items[viewerIndex];
+
+    viewerImage.src = item.src;
+    viewerImage.alt = item.title;
+    viewerTitle.textContent = item.title;
+    viewerCount.textContent = `${viewerIndex + 1} of ${items.length}`;
+
+    const single = items.length < 2;
+    viewerPrev.hidden = single;
+    viewerNext.hidden = single;
+  }
+
+  function openViewer(group, item, opener) {
+    if (!viewer || typeof viewer.showModal !== "function") {
+      window.open(item.src, "_blank", "noopener");
+      return;
+    }
+
+    viewerGroup = group;
+    viewerOpener = opener || null;
+    showPicture(Math.max(0, visibleItems(group).indexOf(item)));
+    viewer.showModal();
+    $("#viewer-close")?.focus();
+  }
+
+  function closeViewer() {
+    if (viewer?.open) viewer.close();
+  }
+
+  if (viewer) {
+    $("#viewer-close")?.addEventListener("click", closeViewer);
+    viewerPrev?.addEventListener("click", () => showPicture(viewerIndex - 1));
+    viewerNext?.addEventListener("click", () => showPicture(viewerIndex + 1));
+
+    // Click outside the picture box closes it.
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) closeViewer();
+    });
+
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); showPicture(viewerIndex - 1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); showPicture(viewerIndex + 1); }
+    });
+
+    viewer.addEventListener("close", () => {
+      viewerImage.removeAttribute("src");
+      if (viewerOpener?.isConnected) viewerOpener.focus();
+    });
+  }
+
+  /* ---------- Top bar ---------- */
+
+  function setupTopBar() {
+    const top = $("#top");
+    const hero = $("#hero");
+    const links = $$(".nav a");
+
+    // The bar is see-through over the top of the hero and turns solid once you scroll.
+    if (top) {
+      let queued = false;
+      const update = () => {
+        queued = false;
+        top.classList.toggle("solid", window.scrollY > 24);
+      };
+      window.addEventListener("scroll", () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      update();
+    }
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const sections = links
+      .map(link => document.getElementById(link.getAttribute("href").slice(1)))
+      .filter(Boolean);
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => {
+          link.setAttribute("aria-current", String(link.getAttribute("href") === `#${entry.target.id}`));
+        });
       });
-    }, { once: true });
+    }, { rootMargin: "-45% 0px -50% 0px" });
 
-    lightboxMedia.appendChild(video);
-    video.load();
-  } else {
-    const image = document.createElement("img");
+    sections.forEach(section => sectionObserver.observe(section));
 
-    image.src = item.src;
-    image.alt = item.title;
-
-    image.addEventListener("error", () => {
-      showMediaError(lightboxMedia, "This image could not be loaded. Check the file path.");
-    }, { once: true });
-
-    lightboxMedia.appendChild(image);
-  }
-
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-
-  if (lightboxClose) lightboxClose.focus();
-}
-
-function closeLightbox() {
-  if (!lightbox || !lightbox.classList.contains("open")) return;
-
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-
-  const video = lightboxMedia?.querySelector("video");
-
-  if (video) {
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-  }
-
-  lightboxMedia?.replaceChildren();
-
-  if (lastFocusedElement instanceof HTMLElement) {
-    lastFocusedElement.focus();
-  }
-}
-
-if (lightboxClose) {
-  lightboxClose.addEventListener("click", closeLightbox);
-}
-
-if (lightbox) {
-  lightbox.querySelectorAll("[data-close-lightbox]").forEach(element => {
-    element.addEventListener("click", closeLightbox);
-  });
-}
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeLightbox();
-    return;
-  }
-
-  if (event.key === "Tab" && lightbox?.classList.contains("open")) {
-    const focusable = [
-      ...lightbox.querySelectorAll(
-        "button, a, video[controls], [tabindex]:not([tabindex='-1'])"
-      )
-    ].filter(element => !element.hasAttribute("disabled"));
-
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+    // Clear the highlight when back at the top.
+    if (hero) {
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio > 0.5) links.forEach(link => link.setAttribute("aria-current", "false"));
+      }, { threshold: [0.5] });
+      heroObserver.observe(hero);
     }
   }
-});
 
-// =========================================================
-// REVEAL ANIMATIONS
-// =========================================================
+  /* ---------- Discord live status (Lanyard) ---------- */
 
-function setupRevealObserver() {
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach(element => {
-      element.classList.add("visible");
-    });
-    return;
-  }
+  const STATUS_TEXT = {
+    online: "Online",
+    idle: "Idle",
+    dnd: "Do not disturb",
+    offline: "Offline"
+  };
 
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+  let discordLoadedOnce = false;
+
+  async function updateDiscord() {
+    const avatar = $("#dc-avatar");
+    const dot = $("#dc-dot");
+    const name = $("#dc-name");
+    const handle = $("#dc-handle");
+    const status = $("#dc-status");
+    const activity = $("#dc-activity");
+    if (!status || !activity) return;
+
+    if (!discordLoadedOnce) {
+      status.textContent = "Checking…";
+      activity.textContent = "Checking…";
+    }
+
+    const controller = "AbortController" in window ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), 8000) : 0;
+
+    try {
+      const response = await fetch(`https://api.lanyard.rest/v1/users/${SETTINGS.discordId}`, {
+        cache: "no-store",
+        signal: controller?.signal
+      });
+      if (!response.ok) throw new Error(`Lanyard answered ${response.status}`);
+
+      const result = await response.json();
+      const data = result?.data;
+      const user = data?.discord_user;
+      if (!result?.success || !user) throw new Error("No Discord data");
+
+      if (name) name.textContent = user.global_name || user.username || "Clxzy";
+      if (handle) handle.textContent = user.username ? `@${user.username}` : "On Discord";
+
+      if (avatar && user.avatar) {
+        const extension = user.avatar.startsWith("a_") ? "gif" : "png";
+        const url = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${extension}?size=160`;
+        if (avatar.dataset.remote !== url) {
+          avatar.onerror = () => {
+            avatar.onerror = null;
+            avatar.src = "Photos/clxzygfx.png";
+            avatar.style.objectPosition = "";
+          };
+          avatar.dataset.remote = url;
+          avatar.src = url;
+          avatar.style.objectPosition = "50% 50%";
+        }
       }
-    });
-  }, {
-    threshold: 0.08,
-    rootMargin: "0px 0px -25px 0px"
-  });
 
-  observeReveals(document);
-}
+      const state = STATUS_TEXT[data.discord_status] ? data.discord_status : "offline";
+      if (dot) dot.dataset.status = state;
+      status.textContent = STATUS_TEXT[state];
 
-function observeReveals(root) {
-  if (!root) return;
+      // Show a game or app first (for example Roblox Studio), then Spotify, then anything else.
+      const activities = (data.activities || []).filter(item => item.type !== 4 && item.name);
+      const playing = activities.find(item => item.type === 0);
+      const other = activities.find(item => item.type !== 2);
 
-  if (!revealObserver) {
-    root.querySelectorAll?.(".reveal").forEach(element => {
-      element.classList.add("visible");
-    });
-    return;
-  }
-
-  root.querySelectorAll?.(".reveal:not(.visible)").forEach(element => {
-    revealObserver.observe(element);
-  });
-}
-
-// =========================================================
-// CURSOR GLOW
-// =========================================================
-
-if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
-  window.addEventListener("pointermove", event => {
-    cursorGlow.style.left = `${event.clientX}px`;
-    cursorGlow.style.top = `${event.clientY}px`;
-  }, { passive: true });
-}
-
-// =========================================================
-// BACK TO TOP
-// =========================================================
-
-if (backTop) {
-  backTop.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth"
-    });
-  });
-}
-
-// =========================================================
-// DISCORD PROFILE — LANYARD
-// =========================================================
-
-function setDiscordStatus(status, label) {
-  const statusElement = document.getElementById("discord-status");
-  const indicator = document.getElementById("discord-status-indicator");
-
-  if (statusElement) statusElement.textContent = label;
-
-  if (indicator) {
-    indicator.className = `discord-status-indicator ${status}`;
-  }
-}
-
-function setDiscordFallback(message) {
-  setDiscordStatus("offline", "Status unavailable");
-
-  const activity = document.getElementById("discord-activity-text");
-  const detail = document.getElementById("discord-activity-detail");
-
-  if (activity) activity.textContent = message;
-  if (detail) {
-    detail.textContent = "Make sure Lanyard is tracking your Discord account.";
-  }
-}
-
-async function updateDiscordProfile() {
-  const username = document.getElementById("discord-username");
-  const handle = document.getElementById("discord-handle");
-  const avatar = document.getElementById("discord-avatar");
-  const activityText = document.getElementById("discord-activity-text");
-  const activityDetail = document.getElementById("discord-activity-detail");
-
-  if (!username || !handle || !avatar || !activityText || !activityDetail) {
-    return;
-  }
-
-  try {
-    const response = await fetch(LANYARD_API, { cache: "no-store" });
-
-    if (!response.ok) {
-      throw new Error(`Lanyard returned HTTP ${response.status}`);
-    }
-
-    const result = await response.json();
-
-    if (!result.success || !result.data?.discord_user) {
-      throw new Error("Discord presence is unavailable.");
-    }
-
-    const data = result.data;
-    const user = data.discord_user;
-
-    username.textContent = user.global_name || user.username || "Clxzy";
-    handle.textContent = `@${user.username || "unknown"}`;
-
-    if (user.avatar) {
-      const extension = user.avatar.startsWith("a_") ? "gif" : "png";
-      avatar.src =
-        `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${extension}?size=256`;
-    } else {
-      const defaultAvatar = Number(user.discriminator || 0) % 5;
-      avatar.src =
-        `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
-    }
-
-    avatar.onerror = () => {
-      avatar.onerror = null;
-      avatar.src = `https://api.lanyard.rest/${DISCORD_USER_ID}.png`;
-    };
-
-    const status = data.discord_status || "offline";
-    const statusLabels = {
-      online: "Online",
-      idle: "Idle",
-      dnd: "Do Not Disturb",
-      offline: "Offline"
-    };
-
-    setDiscordStatus(status, statusLabels[status] || "Offline");
-
-    if (data.listening_to_spotify && data.spotify) {
-      activityText.textContent = `Listening to ${data.spotify.song}`;
-      activityDetail.textContent = data.spotify.artist
-        ? `by ${data.spotify.artist}`
-        : "Listening on Spotify";
-    } else {
-      const activity = (data.activities || []).find(item =>
-        item.type !== 4 &&
-        item.type !== 2 &&
-        item.name &&
-        item.name !== "Custom Status"
-      );
-
-      if (activity) {
-        activityText.textContent = activity.name;
-        activityDetail.textContent =
-          activity.details || activity.state || "Active on Discord";
+      if (playing || (!data.listening_to_spotify && other)) {
+        const current = playing || other;
+        const detail = current.details || current.state;
+        activity.textContent = detail ? `${current.name}: ${detail}` : current.name;
+      } else if (data.listening_to_spotify && data.spotify) {
+        activity.textContent = `Listening to ${data.spotify.song}${data.spotify.artist ? ` by ${data.spotify.artist}` : ""}`;
       } else {
-        activityText.textContent = "No activity right now";
-        activityDetail.textContent =
-          status === "offline"
-            ? "Currently offline"
-            : "No activity is being shared";
+        activity.textContent = state === "offline" ? "Away right now" : "Nothing shared right now";
       }
+
+      discordLoadedOnce = true;
+    } catch (error) {
+      if (!discordLoadedOnce) {
+        if (dot) dot.dataset.status = "offline";
+        status.textContent = "Live status didn't load";
+        activity.textContent = "You can still message me on Discord.";
+      }
+    } finally {
+      window.clearTimeout(timer);
     }
-  } catch (error) {
-    console.error("Discord profile could not be loaded:", error);
-    setDiscordFallback("Unable to load live presence");
   }
-}
 
-// =========================================================
-// INITIALIZE
-// =========================================================
+  /* ---------- Start ---------- */
 
-function initializePortfolio() {
-  panels.forEach(panel => {
-    panel.setAttribute(
-      "aria-hidden",
-      String(!panel.classList.contains("active"))
-    );
-  });
+  function start() {
+    const year = $("#year");
+    if (year) year.textContent = String(new Date().getFullYear());
 
-  renderCategory("ui", false);
-  setupRevealObserver();
-  updateDiscordProfile();
+    buildTimeline();
+    animateTimeline();
+    buildWork();
+    setupTopBar();
+    updateDiscord();
 
-  // Refresh live Discord status once per minute.
-  window.setInterval(updateDiscordProfile, 60000);
+    // Refresh the Discord card every minute while the page is open.
+    window.setInterval(() => {
+      if (document.visibilityState === "visible") updateDiscord();
+    }, 60000);
 
-  requestAnimationFrame(() => {
-    moveMainIndicator();
-    moveCategoryIndicator();
-  });
-}
+    if ("ResizeObserver" in window && axisTrack) {
+      const axisObserver = new ResizeObserver(() => drawAxisLabels());
+      axisObserver.observe(axisTrack);
+    } else {
+      window.addEventListener("resize", drawAxisLabels);
+    }
+  }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializePortfolio);
-} else {
-  initializePortfolio();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
 }
